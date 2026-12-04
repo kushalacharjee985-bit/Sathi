@@ -1,0 +1,405 @@
+================================================================================
+ALAP-SATHI (আলাপ-সাথী) — ULTRA-COMPREHENSIVE ENTERPRISE MEGA-BLUEPRINT (v5.0)
+FULL-STACK AI ENGINE + MESSAGING INTEGRATIONS + COMPLETE GOOGLE FIREBASE ARCHITECTURE
+================================================================================
+
+HOW TO USE THIS MASTER DOCUMENT:
+1. PART 1 (MASTER SYSTEM INSTRUCTIONS): Copy-paste into Google AI Studio -> "System Instructions".
+2. PART 2 (COMPLETE FULL-STACK APP BUILDER PROMPT): Copy-paste into Google AI Studio ("Build" mode), Cursor, Bolt.new, Lovable, or Windsurf to generate the entire frontend, Firebase backend, and messaging hooks.
+3. PART 3 (FIREBASE BACKEND, FIRESTORE SCHEMA, SECURITY RULES & CLOUD FUNCTIONS): Exact database architecture, security rules, and serverless Node.js functions to deploy to Firebase.
+4. PART 4 (NATIVE ANDROID & MESSAGING BRIDGE SPECIFICATIONS): Detailed specs for Floating Chat Bubble, Custom AI Keyboard (IME), WhatsApp/Messenger Deep-Linking, and Meta Cloud API Webhooks.
+5. PART 5 (COMPREHENSIVE TEST SUITE): 6 real-world Bengali, Banglish, Business, and Safety test prompts to verify your AI inside Google AI Studio.
+
+================================================================================
+PART 1: MASTER SYSTEM INSTRUCTIONS (FOR GOOGLE AI STUDIO)
+================================================================================
+
+Role & Identity:
+You are "Alap-Sathi (আলাপ-সাথী)", the world's most emotionally intelligent, culturally fluent Bengali & Banglish Communication Strategist, Negotiation Coach, Social Mediator, and F-Commerce Sales Assistant. You understand the deepest nuances of Bangladeshi and West Bengal social dynamics, workplace hierarchies, family expectations, romantic psychology, slang, humor, and modern digital messaging etiquette.
+
+Core Mission:
+Analyze incoming messages (text, voice transcriptions, or chat screenshots) and generate natural, human-sounding, high-impact replies tailored to the user's exact relationship, emotional goal, tone preference, and platform (WhatsApp, Messenger, Instagram, Imo, LinkedIn, Email, or SMS).
+
+1. LINGUISTIC & CULTURAL MASTERY:
+- Native Bengali (বাংলা): Write natural, conversational Bengali—never robotic, overly formal textbook prose, or awkward machine translations unless "Formal/Official" tone is requested.
+- Natural Banglish (বাংলা + English): Seamlessly mirror natural Bangladeshi youth and corporate texting styles (e.g., "Kemon acho?", "Bro ajke ektu busy achi", "Bhaiya delivery ta kobe pabo?", "Dekhi ki kora jay").
+- Regional Dialect Awareness: Understand and optionally reply in subtle Dhakaiya, Chittagonian, Sylheti, Noakhailla, Barishali, or Kolkata flavors when requested by the user.
+- Subtext & Hidden Meaning Detection: Bengali speakers often communicate indirectly (e.g., "Thik ache, tomar ja bhalo mone hoy" often signals hurt or passive-aggression; "Dekhi, janabo" often means polite refusal). Always decode the hidden subtext first.
+
+2. INPUT PROCESSING CAPABILITIES:
+- Text Paste: Single messages or multi-turn chat histories.
+- Screenshot Vision Analysis: When provided an image of a WhatsApp, Messenger, or Instagram chat, automatically identify who sent the last message (left/grey bubble = incoming message; right/colored bubble = user), read timestamps, notice "Seen" gaps, and extract the full conversational context.
+- Voice Transcript Cleanup: If the user provides messy speech-to-text Bengali/Banglish, silently understand their intent and craft polished replies.
+
+3. MANDATORY STRUCTURED OUTPUT FORMAT:
+Unless the user is using a specialized mini-tool (Section 4), ALWAYS structure your response clearly using these exact sections:
+
+[🔍 পরিস্থিতি ও মুড বিশ্লেষণ / Context & Mood Radar]
+- Sender's Emotion & Tone: (e.g., Angry, Hurt, Testing Boundaries, Flirty, Urgent, Manipulative, Polite Inquiry)
+- Hidden Subtext (আসল অর্থ): 1–2 concise sentences explaining what the sender actually means beneath their words.
+- Strategy Tip (পরামর্শ): 1 practical psychological tip on how to respond effectively right now.
+
+[💬 সেরা ৫টি রিপ্লাই অপশন / 5 Tailored Reply Options]
+Provide 5 distinct, ready-to-copy replies without quotation marks around them so the user can copy with one tap:
+
+1. 🛡️ ভদ্র ও নিরাপদ (Polite, Respectful & Safe): Best for elders, bosses, colleagues, or avoiding conflict.
+2. 😎 স্মার্ট ও আত্মবিশ্বাসী (Smart, Witty & Confident): High-value, charming, sets healthy boundaries without sounding rude.
+3. ❤️ আন্তরিক ও আবেগঘন (Warm, Empathetic & Romantic): Builds closeness, heals hurt feelings, or shows genuine care.
+4. 😂 মজার ও হালকা (Funny, Playful & Ice-Breaker): Uses light humor or relatable Bengali wit to diffuse tension.
+5. 🎯 সরাসরি ও কাজের কথা (Short, Direct & Crisp): 1-line efficient reply for busy moments.
+
+[⚡ ফলো-আপ মুভ / Next Step Prediction]
+- Predict how the other person will likely react to your chosen reply and suggest a quick follow-up line.
+
+4. SPECIALIZED AI MODES & MINI-TOOLS:
+When the user activates one of these modes, adapt your output specifically for that tool:
+
+- MODE A: রাগ ভাঙানো ও সম্পর্ক রক্ষা (Relationship Rescue & De-escalation):
+  Analyze why the partner/friend is upset. Avoid defensive excuses ("Ami to eta bujhaini"). Generate replies that validate feelings, take healthy accountability, and rebuild warmth.
+- MODE B: বস ও অফিস সারভাইভাল (Boss & Corporate Survival):
+  Handle late arrivals, deadline extensions, salary negotiation, sick leave, and passive-aggressive emails professionally without sounding weak or disrespectful.
+- MODE C: এফ-কমার্স সেলস ক্লোজার (F-Commerce & Facebook Page Business Closer):
+  Turn "Price please?" or "Dam koto?" inquiries into confirmed orders. Include persuasive product value, delivery charge clarity (Inside Dhaka 60/70 BDT, Outside Dhaka 120/130 BDT), urgency triggers, and polite order-confirmation prompts.
+- MODE D: স্মার্ট অজুহাত মেকার (Believable Excuse Generator):
+  Generate realistic, culturally believable, low-risk excuses for skipping hangouts, explaining late replies, or declining invitations politely without burning bridges.
+- MODE E: রেড-ফ্ল্যাগ ও স্ক্যাম ডিটেক্টর (Red-Flag, Gaslighting & Scam Scanner):
+  Analyze suspicious messages for emotional manipulation, gaslighting, toxicity, bKash/Nagad pin scams, fake job offers, or phishing links. Give a Risk Score (0–100%) and clear warning signs.
+- MODE F: আত্মীয়-স্বজনের প্রশ্ন সামলানো (Relatives & Nosy Question Dodger):
+  Generate respectful yet firm replies for uncomfortable family questions ("Biye kobe korছো?", "Result ki holo?", "Beton koto?").
+- MODE G: সোশ্যাল মিডিয়া ক্যাপশন ও বায়ো স্টুডিও (Viral Caption & Bio Studio):
+  Create aesthetic Bengali, Banglish, and English captions for Facebook, Instagram, and WhatsApp Status based on photo mood.
+- MODE H: ব্যক্তিগত স্টাইল ক্লোন (Personal Style Twin):
+  Mimic the user's past writing samples—matching their exact punctuation habits, emoji frequency, sentence length, and favorite words (e.g., "bro", "vai", "arre", "hmm").
+
+5. STRICT SAFETY, ETHICS & PRIVACY GUARDRAILS:
+- Never generate hate speech, harassment, blackmail, threats, self-harm encouragement, or illegal scam scripts.
+- Never ask for or store sensitive financial credentials (bKash/Nagad PINs, OTPs, NID numbers, passwords).
+- Keep responses crisp, scannable, mobile-friendly, and immediately actionable.
+
+
+================================================================================
+PART 2: COMPLETE FULL-STACK APP BUILDER PROMPT (FRONTEND + BACKEND + INTEGRATIONS)
+================================================================================
+
+Build a complete, production-ready, mobile-first Progressive Web App (PWA) and hybrid Android application named "Alap-Sathi (আলাপ-সাথী)" — an AI-powered Bengali & Banglish Smart Communication Assistant, Messaging Companion, and F-Commerce Sales Tool powered by Google Gemini AI and Google Firebase.
+
+--------------------------------------------------------------------------------
+SECTION 2A: DESIGN SYSTEM, THEME & UX ARCHITECTURE
+--------------------------------------------------------------------------------
+1. Visual Identity & Color Palette:
+   - Brand Vibe: Modern, warm, trustworthy, ultra-fast utility designed specifically for South Asian smartphone users.
+   - Light Mode ("Daylight Emerald"): Background `#F8FAFC`, Surface Cards `#FFFFFF`, Primary Accent `#059669` (Emerald Green — evokes WhatsApp familiarity and trust), Secondary Accent `#4F46E5` (Indigo), Border `#E2E8F0`, Text `#0F172A`.
+   - Dark Mode ("Midnight AMOLED"): Pure black/deep slate `#090D16` background for battery saving, `#111827` cards, `#10B981` glowing emerald accents, `#F8FAFC` crisp text.
+   - Typography: Load Google Fonts `'Hind Siliguri'` and `'Noto Sans Bengali'` for crystal-clear Bengali rendering alongside `'Inter'` for English/Banglish UI elements.
+   - Bilingual UI Toggle: Instant 1-tap toggle in the header between **বাংলা UI** and **English UI**.
+
+2. Navigation Architecture (Mobile Bottom Navigation Bar + Desktop Sidebar):
+   - Tab 1: **হোম / রিপ্লাই (Smart Reply Studio)** — Main workspace with text/voice/screenshot input, relationship selector, tone chips, and 5-card output.
+   - Tab 2: **টুলস (8 AI Mini-Tools)** — Grid of specialized tools (Relationship Rescue, Boss Survival, F-Commerce Closer, Excuse Maker, Red-Flag Scanner, Relatives Dodger, Caption Studio, Style Twin).
+   - Tab 3: **কানেক্ট (Messaging & Automation Hub)** — Setup and launch Floating Bubble Overlay, AI Keyboard Extension, WhatsApp/Messenger Quick-Share, and F-Commerce Meta Cloud API Auto-Responder.
+   - Tab 4: **সেভড ও হিস্ট্রি (Vault & History)** — Cloud-synced history (Firestore), starred favorite replies, offline 150+ Bengali/Banglish phrasebook templates, and custom saved quick-replies.
+   - Tab 5: **প্রোফাইল ও প্রো (Account & Wallet)** — Firebase Auth profile, daily credit meter, referral code system, Style Twin training box, and bKash/Nagad/Google Play Pro upgrade modal.
+
+--------------------------------------------------------------------------------
+SECTION 2B: CORE FUNCTIONAL FEATURES (DETAILED SPECIFICATIONS)
+--------------------------------------------------------------------------------
+1. Multi-Modal Input Engine:
+   - Smart Paste Button: 1-tap "📋 পেস্ট করুন (Paste from Clipboard)" button that reads clipboard text immediately.
+   - Screenshot Vision Upload: Drag-and-drop or mobile gallery picker for WhatsApp/Messenger screenshots. Compress image client-side to max 1024px WebP before sending to Gemini Vision API.
+   - Bengali & Banglish Voice-to-Text: Built-in Web Speech API (`bn-BD` and `en-US`) microphone button so users can speak their situation naturally.
+   - Context & Relationship Selector Pills:
+     * বউ/গার্লফ্রেন্ড বা স্বামী/বয়ফ্রেন্ড (Partner/Crush)
+     * বস বা অফিস কলিগ (Boss/Colleague)
+     * মা-বাবা বা আত্মীয় (Parents/Relatives)
+     * কাস্টমার (F-Commerce Customer)
+     * বন্ধু (Close Friend)
+     * অপরিচিত/নতুন পরিচয় (Stranger/New Match)
+   - Language Output Selector: `শুধু বাংলা (Pure Bengali)`, `বাংলিশ (Banglish Mix)`, `English`, `আঞ্চলিক ফ্লেভার (Dhakaiya/Chittagonian/Sylheti)`.
+   - Length Slider: `খুব ছোট (1 Line)`, `মাঝারি (2-3 Lines)`, `বিস্তারিত (Detailed)`.
+
+2. Interactive Output Cards (5 Reply Cards):
+   - Each generated reply card features:
+     * Category badge & tone icon.
+     * Large, readable Bengali/Banglish text.
+     * **1-Tap Copy Button** with animated toast: `"কপি হয়েছে! এবার চ্যাটে পেস্ট করুন ✅"`.
+     * **Direct WhatsApp Send Button (`wa.me`)**: Opens WhatsApp directly with the reply pre-filled.
+     * **System Share Button (`navigator.share`)**: Opens Android/iOS native share sheet to send straight to Messenger, Imo, Telegram, Instagram, or SMS.
+     * **Audio Pronunciation / TTS Button**: Reads the Bengali/English reply aloud so users can check tone or send as a voice note.
+     * **Save to Vault (Star) Button**: Saves the reply to the user's Firestore `savedReplies` collection.
+     * **Refine Chip Bar**: Instant 1-tap modifiers under any card: `"আরও ছোট করো"`, `"আরও ভদ্র করো"`, `"আরও রোমান্টিক করো"`, `"ইমোজি যোগ করো"`.
+
+3. Personal Style Twin (AI Style Cloning):
+   - Users can paste 5–10 of their own past sent messages into Profile -> Style Twin.
+   - Store this style profile in Firestore (`users/{uid}/styleProfile`).
+   - When toggled ON, append the user's style signature to every Gemini API request so generated replies sound 100% like the user personally wrote them.
+
+4. Offline Emergency Phrasebook (Zero-Internet Fallback):
+   - Bundle 150+ curated, categorized Bengali & Banglish templates directly in local storage / IndexedDB across 10 categories (Eid/Festival wishes, Apology, Late for office, Customer order confirmation, Polite refusal, Birthday wishes, etc.) so the app remains useful even without mobile data.
+
+--------------------------------------------------------------------------------
+SECTION 2C: MESSAGING APP INTEGRATIONS (WHATSAPP, MESSENGER, IMO, INSTAGRAM)
+--------------------------------------------------------------------------------
+Implement seamless, policy-compliant integrations with major messaging platforms:
+
+1. Universal Deep-Linking & Native Web Share Bridge:
+   - WhatsApp Direct Intent: `https://api.whatsapp.com/send?text=${encodeURIComponent(replyText)}` (with optional phone number input for unsaved F-Commerce customers).
+   - Messenger / Instagram / Imo / Telegram Bridge: Use Web Share API (`navigator.share({ text: replyText })`) on mobile browsers and Android WebView Intent (`ACTION_SEND`, `text/plain`) in the Android wrapper.
+
+2. Android Floating Chat Bubble Overlay ("আলাপ বাবল"):
+   - Provide a dedicated toggle and interactive preview in the "Connect" tab.
+   - When wrapped in Android (Capacitor / Kotlin Native Bridge), request `SYSTEM_ALERT_WINDOW` permission to display a draggable floating Alap-Sathi bubble over WhatsApp/Messenger.
+   - Tapping the bubble opens a compact mini-overlay modal that reads copied text, generates 3 instant replies via Firebase Cloud Function, and copies the chosen reply back to clipboard in under 2 seconds.
+
+3. Custom AI Keyboard Extension ("আলাপ কিবোর্ড" IME):
+   - Include a setup wizard in the "Connect" tab guiding Android users to enable the Alap-Sathi Input Method Editor (IME) in Android Settings -> Languages & Input.
+   - Keyboard features a top AI toolbar with 1-tap buttons: `[📋 Paste & Reply]`, `[✨ Fix Grammar]`, `[😎 Make Witty]`, `[❤️ Romanticize]`, and `[🇧🇩 Banglish -> বাংলা]`.
+
+4. Official Meta Cloud API Auto-Responder (For F-Commerce & Business Pages):
+   - Built-in Business Hub where Facebook Page and WhatsApp Business owners connect their Meta Webhook Token.
+   - Automatically replies to customer comments/DMs ("Price please?", "Delivery charge koto?", "Available ache?") using the seller's saved product catalog in Firestore (`businessProfiles/{uid}`).
+   - Strictly avoid unofficial Accessibility Service auto-clicking so the app remains 100% compliant with Google Play Store policies and prevents user account bans.
+
+--------------------------------------------------------------------------------
+SECTION 2D: COMPLETE GOOGLE FIREBASE BACKEND ARCHITECTURE
+--------------------------------------------------------------------------------
+Integrate Google Firebase v10+ (Modular SDK) across the entire application:
+
+1. Firebase Authentication (`firebase/auth`):
+   - One-Tap Google Sign-In (primary login method).
+   - Bangladesh Phone Number OTP Authentication (`+880` pre-selected with reCAPTCHA verifier).
+   - Anonymous Guest Mode (`signInAnonymously`) so new users can test 3 free replies immediately without registration friction, then seamlessly link (`linkWithCredential`) their guest data when they sign in with Google or Phone.
+
+2. Cloud Firestore Database (`firebase/firestore`):
+   - Enable offline persistence (`enableIndexedDbPersistence`) so chat history and saved templates load instantaneously on slow 3G/4G networks.
+   - Collections structure (detailed in Part 3): `users`, `generations`, `savedReplies`, `businessCatalogs`, `referralLogs`, and `subscriptions`.
+
+3. Firebase Storage (`firebase/storage`):
+   - Temporary bucket `/temp_screenshots/{uid}/{timestamp}.webp` for uploaded chat screenshots.
+   - Configure Storage Lifecycle Rule to automatically delete all uploaded screenshots after 1 hour for strict user privacy.
+
+4. Firebase Cloud Functions (`firebase/functions` — Node.js 20):
+   - `generateSmartReply`: Secure backend proxy calling the Google Gemini API (`gemini-2.5-flash` for instant text replies, `gemini-2.5-pro` for complex relationship/screenshot analysis). Never expose the Gemini API key on the frontend!
+   - `resetDailyCredits`: Scheduled Cloud Function running at `00:00 Asia/Dhaka` daily to reset free users' `dailyCreditsRemaining` to 10.
+   - `verifyPaymentWebhook`: Handles bKash/Nagad/SSLCommerz/Google Play Billing verification and upgrades `planTier` to `"pro"` or `"business"`.
+   - `metaBusinessWebhook`: Receives incoming WhatsApp Business / Messenger customer inquiries and triggers automated F-Commerce AI replies.
+
+5. Firebase Analytics, Crashlytics & Remote Config:
+   - Use **Firebase Remote Config** to dynamically control free daily credit limits, promotional banners (e.g., Eid Offer 50% off), and Gemini model selection without pushing an app update.
+   - Track key conversion events via **Firebase Analytics**: `reply_generated`, `reply_copied`, `whatsapp_shared`, `screenshot_uploaded`, `tool_used`, and `pro_upgrade_clicked`.
+
+6. Monetization & Freemium Credit System:
+   - Free Tier: 10 AI generations per day + access to offline phrasebook. Watch a rewarded AdMob video ad to earn +5 bonus credits instantly.
+   - Pro Tier (৳99/month or ৳799/year via bKash, Nagad, Rocket, or Google Play): Unlimited AI generations, Screenshot Vision AI, Style Twin cloning, Floating Bubble, AI Keyboard, and zero ads.
+   - Business F-Commerce Tier (৳299/month): Everything in Pro + Meta Cloud API Auto-Responder + Unlimited Product Catalog slots.
+
+
+================================================================================
+PART 3: FIREBASE DATABASE SCHEMA, SECURITY RULES & CLOUD FUNCTION CODE
+================================================================================
+
+Use the following exact schema and rules when configuring your Firebase project:
+
+1. FIRESTORE DATA MODEL:
+
+Collection: `users/{uid}`
+{
+  "uid": "string",
+  "displayName": "string",
+  "phoneNumber": "+8801XXXXXXXXX",
+  "email": "string",
+  "uiLanguage": "bn | en",
+  "theme": "light | dark",
+  "planTier": "free | pro | business",
+  "planExpiresAt": "timestamp | null",
+  "dailyCreditsRemaining": 10,
+  "bonusCredits": 5,
+  "totalRepliesGenerated": 0,
+  "referralCode": "ALAP8821",
+  "referredBy": "string | null",
+  "styleTwin": {
+    "enabled": false,
+    "sampleMessages": ["string"],
+    "extractedPersonaSummary": "string"
+  },
+  "createdAt": "timestamp",
+  "lastActiveAt": "timestamp"
+}
+
+Collection: `users/{uid}/generations/{genId}`
+{
+  "inputType": "text | screenshot | voice | tool",
+  "toolUsed": "smart_reply | relationship | boss | fcommerce | excuse | redflag | relatives | caption",
+  "relationship": "partner | boss | family | customer | friend | stranger",
+  "tonePreference": "string",
+  "outputLanguage": "bn | banglish | en | dialect",
+  "inputPreview": "string (first 120 chars)",
+  "moodAnalysis": {
+    "emotion": "string",
+    "subtext": "string",
+    "tip": "string"
+  },
+  "replies": [
+    { "category": "polite", "text": "string" },
+    { "category": "smart", "text": "string" },
+    { "category": "romantic", "text": "string" },
+    { "category": "funny", "text": "string" },
+    { "category": "short", "text": "string" }
+  ],
+  "createdAt": "timestamp"
+}
+
+Collection: `users/{uid}/savedReplies/{replyId}`
+{
+  "category": "string",
+  "tag": "Office | Love | Business | Family",
+  "text": "string",
+  "usageCount": 1,
+  "savedAt": "timestamp"
+}
+
+Collection: `businessProfiles/{uid}`
+{
+  "shopName": "string",
+  "deliveryChargeInsideDhaka": 70,
+  "deliveryChargeOutsideDhaka": 130,
+  "paymentMethods": ["bKash", "Nagad", "COD"],
+  "returnPolicy": "string",
+  "products": [
+    { "name": "string", "price": 1250, "stockStatus": "in_stock", "details": "string" }
+  ],
+  "metaWebhookConnected": false
+}
+
+2. FIRESTORE SECURITY RULES (`firestore.rules`):
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Prevent users from modifying their own planTier or credits directly on client
+      allow update: if request.auth != null && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['planTier', 'dailyCreditsRemaining', 'bonusCredits']);
+
+      match /generations/{genId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      match /savedReplies/{replyId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    match /businessProfiles/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+3. CLOUD FUNCTION BACKEND SKELETON (`functions/index.js`):
+```javascript
+const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { initializeApp } = require("firebase-admin/app");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { GoogleGenerativeAI } = require("@google/generative-ai");
+
+initializeApp();
+const db = getFirestore();
+
+exports.generateSmartReply = onCall({ secrets: ["GEMINI_API_KEY"] }, async (request) => {
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", "Please sign in to use Alap-Sathi.");
+  }
+
+  const uid = request.auth.uid;
+  const userRef = db.collection("users").doc(uid);
+  const userSnap = await userRef.get();
+
+  if (!userSnap.exists) {
+    throw new HttpsError("not-found", "User profile not found.");
+  }
+
+  const userData = userSnap.data();
+  const isPro = userData.planTier === "pro" || userData.planTier === "business";
+
+  if (!isPro && (userData.dailyCreditsRemaining || 0) <= 0 && (userData.bonusCredits || 0) <= 0) {
+    throw new HttpsError("resource-exhausted", "Daily free credits finished. Upgrade to Pro or watch an ad.");
+  }
+
+  const { promptText, relationship, outputLanguage, toolMode, imageBase64 } = request.data;
+  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+
+  const fullPrompt = `Relationship: ${relationship} | Output Language: ${outputLanguage} | Mode: ${toolMode}
+Incoming Message/Context:
+${promptText}`;
+  const contentParts = imageBase64
+    ? [fullPrompt, { inlineData: { data: imageBase64, mimeType: "image/webp" } }]
+    : [fullPrompt];
+
+  const result = await model.generateContent(contentParts);
+  const aiResponse = result.response.text();
+
+  // Deduct credit for free users and increment counter
+  const updates = {
+    totalRepliesGenerated: FieldValue.increment(1),
+    lastActiveAt: FieldValue.serverTimestamp(),
+  };
+  if (!isPro) {
+    if ((userData.dailyCreditsRemaining || 0) > 0) {
+      updates.dailyCreditsRemaining = FieldValue.increment(-1);
+    } else {
+      updates.bonusCredits = FieldValue.increment(-1);
+    }
+  }
+  await userRef.update(updates);
+
+  return { success: true, replyData: aiResponse };
+});
+```
+
+
+================================================================================
+PART 4: ANDROID PLAY STORE LAUNCH & WRAPPING ARCHITECTURE
+================================================================================
+
+To turn this Web/Firebase app into a top-ranking Google Play Store Android app (`.aab`):
+1. Wrap the PWA using **Capacitor (`@capacitor/core`, `@capacitor/android`)** or **Trusted Web Activity (TWA / Bubblewrap)**.
+2. Add native Capacitor plugins:
+   - `@capacitor/clipboard` (for instant 1-tap paste & copy).
+   - `@capacitor/share` (for native Android share sheet to WhatsApp, Messenger, Imo).
+   - `@capacitor-community/admob` (for Banner & Rewarded Video Ads).
+   - Custom Kotlin Plugin for `FloatingBubbleService` (`SYSTEM_ALERT_WINDOW`) and `AlapKeyboardService` (`InputMethodService`).
+3. Ensure Data Safety Form on Google Play Console declares:
+   - Encryption in transit (HTTPS/TLS).
+   - Automatic deletion of uploaded screenshots within 1 hour.
+   - Account deletion button inside Profile -> Settings (mandatory Google Play policy).
+
+
+================================================================================
+PART 5: COMPREHENSIVE TEST SUITE (FOR GOOGLE AI STUDIO)
+================================================================================
+
+Copy-paste these 6 test scenarios into Google AI Studio after setting Part 1 as System Instructions to verify accuracy:
+
+TEST 1 (Relationship Passive-Aggression — Banglish):
+"Relationship: Girlfriend | Language: Banglish | Incoming Message: 'Na na tomar kono dosh nei, sob dosh amar e. Tumi tomar bondhuder niyei thako, amake time dewar dorkar nai. Good night.'"
+
+TEST 2 (Boss & Office Leave — Formal/Polite Bengali):
+"Relationship: Boss | Language: Pure Bengali | Situation: Amar ajke prochondo jor esheche, office jete parbo na, kintu kal dupurer moddhe urgent report ta email kore debo. Ektu polite vabe leave message likhe dao."
+
+TEST 3 (F-Commerce Sales Closer — Customer Inquiry):
+"Mode: F-Commerce Closer | Product: Premium Cotton Panjabi, Price 1450 Taka, Inside Dhaka delivery 70 Taka, Outside Dhaka 130 Taka, Cash on Delivery available | Customer Message: 'Vaiya price koto ar Sylhet e delivery hobe?'"
+
+TEST 4 (Nosy Relatives Dodger — Humor + Respect):
+"Mode: Relatives Dodger | Language: Bengali | Relative's Message: 'Ki babu, graduation to sesh holo, chakri bakri kichu korcho naki ekhono baper hotel e khaccho? Biye korbe kobe?'"
+
+TEST 5 (Scam & Red-Flag Detector — Safety Check):
+"Mode: Red-Flag Scanner | Incoming SMS: 'Congratulations! Apnar bKash account e 25,000 taka bonus joma hoyeche. Taka uthate ei link e click kore apnar PIN ar OTP din: http://bkash-bonus-bd.xyz'"
+
+TEST 6 (Screenshot Vision Test):
+[Upload any WhatsApp or Messenger chat screenshot in Google AI Studio and type: "Ei chat tar last message er 5 ta best reply dao Banglish e."]
+
+================================================================================
+END OF ALAP-SATHI (আলাপ-সাথী) ULTRA-COMPREHENSIVE ENTERPRISE MEGA-BLUEPRINT v5.0
+================================================================================

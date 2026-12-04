@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Alap-Sathi user preferences, Style Twin persona, and usage statistics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address."
+        },
+        "uiLanguage": {
+          "type": "string",
+          "enum": ["bn", "en"],
+          "description": "Preferred UI language."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["system", "light", "dark"],
+          "description": "App theme mode."
+        },
+        "styleTwinEnabled": {
+          "type": "boolean",
+          "description": "Whether Personal Style Twin cloning is active."
+        },
+        "styleSampleMessages": {
+          "type": "array",
+          "description": "Up to 10 sample messages written by the user for Style Twin matching."
+        },
+        "stylePersonaSummary": {
+          "type": "string",
+          "description": "Optional extracted persona summary."
+        },
+        "totalRepliesGenerated": {
+          "type": "integer",
+          "description": "Lifetime count of AI replies generated."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "uiLanguage",
+        "themeMode",
+        "styleTwinEnabled",
+        "styleSampleMessages",
+        "totalRepliesGenerated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReplyGeneration": {
+      "title": "ReplyGeneration",
+      "description": "AI-generated reply analysis and tailored reply options stored in user history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "inputType": {
+          "type": "string",
+          "enum": ["text", "screenshot", "voice", "tool"],
+          "description": "Input modality used."
+        },
+        "toolUsed": {
+          "type": "string",
+          "enum": [
+            "smart_reply",
+            "relationship",
+            "boss",
+            "fcommerce",
+            "excuse",
+            "redflag",
+            "relatives",
+            "caption",
+            "style_twin"
+          ],
+          "description": "AI mode or mini-tool invoked."
+        },
+        "relationship": {
+          "type": "string",
+          "enum": ["partner", "boss", "family", "customer", "friend", "stranger"],
+          "description": "Target relationship context."
+        },
+        "outputLanguage": {
+          "type": "string",
+          "enum": ["bn", "banglish", "en", "dialect"],
+          "description": "Target reply language style."
+        },
+        "inputPreview": {
+          "type": "string",
+          "description": "Short preview of the analyzed input."
+        },
+        "emotion": {
+          "type": "string",
+          "description": "Detected sender mood and emotion."
+        },
+        "subtext": {
+          "type": "string",
+          "description": "Decoded hidden meaning behind the message."
+        },
+        "strategyTip": {
+          "type": "string",
+          "description": "Actionable psychological tip."
+        },
+        "nextStepPrediction": {
+          "type": "string",
+          "description": "Predicted follow-up reaction and next move."
+        },
+        "riskScore": {
+          "type": "integer",
+          "description": "Optional scam or red-flag risk score (0-100)."
+        },
+        "replies": {
+          "type": "array",
+          "description": "Generated reply options."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "inputType",
+        "toolUsed",
+        "relationship",
+        "outputLanguage",
+        "inputPreview",
+        "emotion",
+        "subtext",
+        "strategyTip",
+        "nextStepPrediction",
+        "replies",
+        "createdAt"
+      ]
+    },
+    "SavedReply": {
+      "title": "SavedReply",
+      "description": "Starred or custom quick-reply template saved in the user's vault.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "category": {
+          "type": "string",
+          "description": "Tone category label."
+        },
+        "tag": {
+          "type": "string",
+          "description": "Vault tag (Office, Love, Business, Family, Friend, General)."
+        },
+        "text": {
+          "type": "string",
+          "description": "Saved reply message text."
+        },
+        "usageCount": {
+          "type": "integer",
+          "description": "Number of times copied or shared."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "tag",
+        "text",
+        "usageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "F-Commerce shop catalog and delivery/payment configuration for automated sales replies.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "shopName": {
+          "type": "string",
+          "description": "F-Commerce shop or page name."
+        },
+        "deliveryInsideDhaka": {
+          "type": "integer",
+          "description": "Delivery charge inside Dhaka in BDT."
+        },
+        "deliveryOutsideDhaka": {
+          "type": "integer",
+          "description": "Delivery charge outside Dhaka in BDT."
+        },
+        "paymentMethods": {
+          "type": "array",
+          "description": "Supported payment methods (e.g., bKash, Nagad, COD)."
+        },
+        "returnPolicy": {
+          "type": "string",
+          "description": "Short return/exchange policy."
+        },
+        "autoReplyGreeting": {
+          "type": "string",
+          "description": "Default greeting for customer inquiries."
+        },
+        "products": {
+          "type": "array",
+          "description": "Up to 50 product entries in the F-Commerce catalog."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "shopName",
+        "deliveryInsideDhaka",
+        "deliveryOutsideDhaka",
+        "paymentMethods",
+        "returnPolicy",
+        "autoReplyGreeting",
+        "products",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile, language/theme preferences, and Style Twin configuration."
+    },
+    "/users/{userId}/generations/{genId}": {
+      "schema": {
+        "$ref": "#/entities/ReplyGeneration"
+      },
+      "description": "Cloud-synced history of generated AI replies and mood analyses."
+    },
+    "/users/{userId}/savedReplies/{replyId}": {
+      "schema": {
+        "$ref": "#/entities/SavedReply"
+      },
+      "description": "User's starred favorite replies and custom quick-reply templates."
+    },
+    "/businessProfiles/{userId}": {
+      "schema": {
+        "$ref": "#/entities/BusinessProfile"
+      },
+      "description": "F-Commerce shop catalog and delivery/payment rules for AI sales closer."
+    }
+  }
+}

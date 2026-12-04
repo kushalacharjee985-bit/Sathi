@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Alap-Sathi</string>
+    <string name="keyboard_name">Alap-Sathi AI Keyboard</string>
+    <string name="share_action_title">Analyze with Alap-Sathi</string>
+</resources>

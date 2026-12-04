@@ -1,0 +1,206 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+             data.uiLanguage in ['bn', 'en'] &&
+             data.themeMode in ['system', 'light', 'dark'] &&
+             data.styleTwinEnabled is bool &&
+             data.styleSampleMessages is list &&
+             data.styleSampleMessages.size() <= 10 &&
+             (data.styleSampleMessages.size() == 0 || data.styleSampleMessages[0] is string) &&
+             (!('stylePersonaSummary' in data) || (data.stylePersonaSummary is string && data.stylePersonaSummary.size() <= 1000)) &&
+             data.totalRepliesGenerated is int && data.totalRepliesGenerated >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidReplyGeneration(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.inputType in ['text', 'screenshot', 'voice', 'tool'] &&
+             data.toolUsed in [
+               'smart_reply', 'relationship', 'boss', 'fcommerce',
+               'excuse', 'redflag', 'relatives', 'caption', 'style_twin'
+             ] &&
+             data.relationship in ['partner', 'boss', 'family', 'customer', 'friend', 'stranger'] &&
+             data.outputLanguage in ['bn', 'banglish', 'en', 'dialect'] &&
+             data.inputPreview is string && data.inputPreview.size() <= 500 &&
+             data.emotion is string && data.emotion.size() <= 120 &&
+             data.subtext is string && data.subtext.size() <= 600 &&
+             data.strategyTip is string && data.strategyTip.size() <= 600 &&
+             data.nextStepPrediction is string && data.nextStepPrediction.size() <= 600 &&
+             (!('riskScore' in data) || (data.riskScore is int && data.riskScore >= 0 && data.riskScore <= 100)) &&
+             data.replies is list && data.replies.size() >= 1 && data.replies.size() <= 6 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidSavedReply(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+             data.tag is string && data.tag.size() >= 1 && data.tag.size() <= 40 &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+             data.usageCount is int && data.usageCount >= 0 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidBusinessProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.shopName is string && data.shopName.size() >= 1 && data.shopName.size() <= 100 &&
+             data.deliveryInsideDhaka is int && data.deliveryInsideDhaka >= 0 && data.deliveryInsideDhaka <= 5000 &&
+             data.deliveryOutsideDhaka is int && data.deliveryOutsideDhaka >= 0 && data.deliveryOutsideDhaka <= 5000 &&
+             data.paymentMethods is list && data.paymentMethods.size() <= 10 &&
+             (data.paymentMethods.size() == 0 || data.paymentMethods[0] is string) &&
+             data.returnPolicy is string && data.returnPolicy.size() <= 500 &&
+             data.autoReplyGreeting is string && data.autoReplyGreeting.size() <= 500 &&
+             data.products is list && data.products.size() <= 50 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'uiLanguage', 'themeMode',
+                         'styleTwinEnabled', 'styleSampleMessages',
+                         'totalRepliesGenerated', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'uiLanguage', 'themeMode',
+                         'styleTwinEnabled', 'styleSampleMessages', 'stylePersonaSummary',
+                         'totalRepliesGenerated', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'uiLanguage', 'themeMode',
+                         'styleTwinEnabled', 'styleSampleMessages', 'stylePersonaSummary',
+                         'totalRepliesGenerated', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /generations/{genId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(genId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(genId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'inputType', 'toolUsed', 'relationship',
+                           'outputLanguage', 'inputPreview', 'emotion', 'subtext',
+                           'strategyTip', 'nextStepPrediction', 'replies', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'inputType', 'toolUsed', 'relationship',
+                           'outputLanguage', 'inputPreview', 'emotion', 'subtext',
+                           'strategyTip', 'nextStepPrediction', 'riskScore', 'replies', 'createdAt'
+                         ]) &&
+                         isValidReplyGeneration(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(genId);
+      }
+
+      match /savedReplies/{replyId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(replyId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(replyId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'category', 'tag', 'text',
+                           'usageCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'category', 'tag', 'text',
+                           'usageCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSavedReply(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(replyId) &&
+                         isValidSavedReply(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'category', 'tag', 'text', 'usageCount', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(replyId);
+      }
+    }
+
+    match /businessProfiles/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'shopName', 'deliveryInsideDhaka',
+                         'deliveryOutsideDhaka', 'paymentMethods', 'returnPolicy',
+                         'autoReplyGreeting', 'products', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'shopName', 'deliveryInsideDhaka',
+                         'deliveryOutsideDhaka', 'paymentMethods', 'returnPolicy',
+                         'autoReplyGreeting', 'products', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBusinessProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidBusinessProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'shopName', 'deliveryInsideDhaka', 'deliveryOutsideDhaka',
+                         'paymentMethods', 'returnPolicy', 'autoReplyGreeting',
+                         'products', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+  }
+}
